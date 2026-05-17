@@ -91,7 +91,8 @@ if db_path:
         DATABASES = {
             'default': dj_database_url.config(
                 default=db_path,
-                conn_max_age=600
+                conn_max_age=600,
+                ssl_require=True
             )
         }
     except ImportError:
@@ -159,10 +160,6 @@ USE_TZ = True
 STATIC_URL = '/static/'
 STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
 
-# Extra places for collectstatic to find static files.
-STATICFILES_DIRS = (
-    os.path.join(BASE_DIR, 'static'),
-)
 
 # WhiteNoise configuration for static files
 STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
